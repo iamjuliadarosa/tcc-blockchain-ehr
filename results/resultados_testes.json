@@ -1,0 +1,407 @@
+[
+  {
+    "test_id": "INFRA",
+    "nome": "test_contratos_disponiveis",
+    "arquivo": "tests.test_ambiente",
+    "status": "APROVADO",
+    "duracao_segundos": 0.026,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Disponibilidade dos contratos",
+      "grupo": "infraestrutura",
+      "operacao_avaliada": "verificacao_contratos",
+      "modalidade_consentimento": null,
+      "resultado_esperado": "contratos_disponiveis"
+    },
+    "metricas": {
+      "test_id": "INFRA"
+    }
+  },
+  {
+    "test_id": "T07",
+    "nome": "test_T07_acesso_autorizado_com_auditoria",
+    "arquivo": "tests.test_auditoria",
+    "status": "APROVADO",
+    "duracao_segundos": 0.449,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Acesso autorizado com auditoria",
+      "grupo": "auditoria",
+      "operacao_avaliada": "recuperacao_autorizada",
+      "modalidade_consentimento": "HISTORICO_COMPLETO",
+      "resultado_esperado": "acesso_autorizado",
+      "auditoria_esperada": {
+        "authorized": true,
+        "retrieved": true
+      }
+    },
+    "metricas": {
+      "test_id": "T07",
+      "file_transaction_hash": "0x8a97153e5244b9ab385c763fb2b6a98ce4e671b8a2e98c3db5b1156a5cfe3a35",
+      "file_block_number": 724,
+      "file_gas_used": 226912,
+      "consent_transaction_hash": "0x6328b9c53907806d3b788bbaac108cc052336ef3d6ff9aa342cc1ada489a4a5f",
+      "consent_block_number": 726,
+      "consent_gas_used": 140490,
+      "audit_transaction_hash": "0xb0fce5e490b17fb826cd9d807fd691ed21b0b984b50e8f3e04c52725fe1baf45",
+      "audit_block_number": 727,
+      "audit_gas_used": 189362,
+      "audit_id": 61
+    }
+  },
+  {
+    "test_id": "T08",
+    "nome": "test_T08_acesso_negado_com_auditoria",
+    "arquivo": "tests.test_auditoria",
+    "status": "APROVADO",
+    "duracao_segundos": 0.434,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Acesso negado com auditoria",
+      "grupo": "auditoria",
+      "operacao_avaliada": "recuperacao_negada",
+      "modalidade_consentimento": "HISTORICO_COMPLETO",
+      "resultado_esperado": "acesso_negado",
+      "auditoria_esperada": {
+        "authorized": false,
+        "retrieved": false
+      }
+    },
+    "metricas": {
+      "test_id": "T08",
+      "file_transaction_hash": "0x3e7eaf3390f149711d0b49a5efaa5aa9b963bfff42944e4577f2a17c570618fb",
+      "file_block_number": 731,
+      "file_gas_used": 226912,
+      "consent_transaction_hash": "0x97c691424cb096d6b6b7afb09b9ea6e3981cef7d9f45636684455302bc43ea48",
+      "consent_block_number": 733,
+      "consent_gas_used": 140490,
+      "audit_transaction_hash": "0x050c9482271c4086d37f6b985b5cc7a99cc634fbdc1631fa0cd524e3e9b6b073",
+      "audit_block_number": 735,
+      "audit_gas_used": 169419,
+      "audit_id": 62
+    }
+  },
+  {
+    "test_id": "T09",
+    "nome": "test_T09_arquivo_adulterado_com_auditoria",
+    "arquivo": "tests.test_auditoria",
+    "status": "APROVADO",
+    "duracao_segundos": 0.417,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Arquivo adulterado com auditoria",
+      "grupo": "integridade",
+      "operacao_avaliada": "validacao_integridade",
+      "modalidade_consentimento": "HISTORICO_COMPLETO",
+      "resultado_esperado": "integridade_comprometida",
+      "auditoria_esperada": {
+        "authorized": true,
+        "retrieved": false
+      }
+    },
+    "metricas": {
+      "test_id": "T09",
+      "file_transaction_hash": "0x1a2e088f861f85f3f7ff9859cab1d031b51702065664f7496109d6026f6d89d8",
+      "file_block_number": 739,
+      "file_gas_used": 226900,
+      "consent_transaction_hash": "0x2bf3e6ec7e6270df218e72485712a363fed2e0ffc5e1a2bbe087efc93fef526a",
+      "consent_block_number": 741,
+      "consent_gas_used": 140490,
+      "audit_transaction_hash": "0x2369385120fe174e3512fe711f7a1a9aae1fbea62b1601e7869cb9d30583b757",
+      "audit_block_number": 742,
+      "audit_gas_used": 189319,
+      "audit_id": 63
+    }
+  },
+  {
+    "test_id": "T01",
+    "nome": "test_T01_destinatario_diferente",
+    "arquivo": "tests.test_consentimentos",
+    "status": "APROVADO",
+    "duracao_segundos": 0.347,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Destinatário diferente do autorizado",
+      "grupo": "consentimento",
+      "operacao_avaliada": "validacao_destinatario",
+      "modalidade_consentimento": "HISTORICO_COMPLETO",
+      "resultado_esperado": "acesso_negado"
+    },
+    "metricas": {
+      "test_id": "T01",
+      "file_transaction_hash": "0x2462b29b4a0e5bd54efbb00654d5c869c24f2511eea4da48655e4b762d0febb2",
+      "file_block_number": 746,
+      "file_gas_used": 226912,
+      "consent_transaction_hash": "0x4d5b34d5b4c5544876d869dae60e21302b1a7f002fc3a430995b0b2c2ce0dd62",
+      "consent_block_number": 748,
+      "consent_gas_used": 140490
+    }
+  },
+  {
+    "test_id": "T02",
+    "nome": "test_T02_consentimento_expirado",
+    "arquivo": "tests.test_consentimentos",
+    "status": "APROVADO",
+    "duracao_segundos": 0.329,
+    "estado_temporario_revertido": true,
+    "classificacao": {
+      "cenario": "Consentimento expirado",
+      "grupo": "consentimento",
+      "operacao_avaliada": "validacao_expiracao",
+      "modalidade_consentimento": "HISTORICO_COMPLETO",
+      "resultado_esperado": "acesso_negado",
+      "estado_temporario_revertido": true
+    },
+    "metricas": {
+      "test_id": "T02",
+      "file_transaction_hash": "0x0de2383e7652f1092216f70d2ca603fcbca06d9fb0c80cb836c78042bd6a18c9",
+      "file_block_number": 753,
+      "file_gas_used": 226900,
+      "consent_transaction_hash": "0x289edb841815fe141c40b656adc3c2ab9969d6e4d1789fe5f01089c6c4bfc6ba",
+      "consent_block_number": 755,
+      "consent_gas_used": 140490
+    }
+  },
+  {
+    "test_id": "T03",
+    "nome": "test_T03_outro_paciente_revoga",
+    "arquivo": "tests.test_consentimentos",
+    "status": "APROVADO",
+    "duracao_segundos": 0.393,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Revogação solicitada por outro paciente",
+      "grupo": "consentimento",
+      "operacao_avaliada": "validacao_titularidade",
+      "modalidade_consentimento": "HISTORICO_COMPLETO",
+      "resultado_esperado": "revogacao_negada"
+    },
+    "metricas": {
+      "test_id": "T03",
+      "consent_transaction_hash": "0x694c18f80018383bed2447e4d61c448bb312142dfcd3dc31adac3a0c077e68e1",
+      "consent_block_number": 759,
+      "consent_gas_used": 140490
+    }
+  },
+  {
+    "test_id": "T04A",
+    "nome": "test_T04A_profissional_sem_papel_paciente",
+    "arquivo": "tests.test_consentimentos",
+    "status": "APROVADO",
+    "duracao_segundos": 0.153,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Profissional sem papel de paciente",
+      "grupo": "identidade",
+      "operacao_avaliada": "validacao_papel_paciente",
+      "modalidade_consentimento": "HISTORICO_COMPLETO",
+      "resultado_esperado": "concessao_negada"
+    },
+    "metricas": {
+      "test_id": "T04A",
+      "operation": "grant_consent",
+      "operation_result": "rejected",
+      "transaction_created": false,
+      "rejection_reason": "missing_patient_role"
+    }
+  },
+  {
+    "test_id": "T04B",
+    "nome": "test_T04B_profissional_tambem_paciente",
+    "arquivo": "tests.test_consentimentos",
+    "status": "APROVADO",
+    "duracao_segundos": 0.226,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Pessoa com papéis de paciente e profissional",
+      "grupo": "identidade",
+      "operacao_avaliada": "validacao_multiplos_papeis",
+      "modalidade_consentimento": "HISTORICO_COMPLETO",
+      "resultado_esperado": "concessao_autorizada"
+    },
+    "metricas": {
+      "test_id": "T04B",
+      "consent_transaction_hash": "0xd5379874c0d6088bbe5299f38b7861d51e19aa27233f19e373b59d522c1c8397",
+      "consent_block_number": 766,
+      "consent_gas_used": 140490
+    }
+  },
+  {
+    "test_id": "T05",
+    "nome": "test_T05_revogacao_duplicada",
+    "arquivo": "tests.test_consentimentos",
+    "status": "APROVADO",
+    "duracao_segundos": 0.357,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Revogação duplicada",
+      "grupo": "consentimento",
+      "operacao_avaliada": "revogacao_consentimento",
+      "modalidade_consentimento": "HISTORICO_COMPLETO",
+      "resultado_esperado": "segunda_revogacao_negada"
+    },
+    "metricas": {
+      "test_id": "T05",
+      "consent_transaction_hash": "0x3890c62f2e47ee9c0a6bbcf2632291f36950ae8a4499d9958c97370296c6cee6",
+      "consent_block_number": 772,
+      "consent_gas_used": 140490,
+      "revoke_transaction_hash": "0xac761347a7d631c34d169426894325f3ea9651c7fdc1154747063f1ee491831f",
+      "revoke_block_number": 773,
+      "revoke_gas_used": 25349
+    }
+  },
+  {
+    "test_id": "T06",
+    "nome": "test_T06_escopo_diferente",
+    "arquivo": "tests.test_consentimentos",
+    "status": "APROVADO",
+    "duracao_segundos": 0.31,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Solicitação com escopo de categoria diferente",
+      "grupo": "controle_acesso",
+      "operacao_avaliada": "validacao_escopo",
+      "modalidade_consentimento": "CATEGORIA",
+      "resultado_esperado": "acesso_negado"
+    },
+    "metricas": {
+      "test_id": "T06",
+      "file_transaction_hash": "0x8d255be206ab34f6620041b3d925eec6293a2d754acda7e8f2ef801856e5069f",
+      "file_block_number": 777,
+      "file_gas_used": 226900,
+      "consent_transaction_hash": "0xc904a84aa408d248308260175982f2bcaaece740040980acc1dbf9fd954f2675",
+      "consent_block_number": 779,
+      "consent_gas_used": 163178
+    }
+  },
+  {
+    "test_id": "T10",
+    "nome": "test_T10_categoria_autorizada",
+    "arquivo": "tests.test_escopos",
+    "status": "APROVADO",
+    "duracao_segundos": 0.414,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Categoria autorizada",
+      "grupo": "controle_acesso",
+      "operacao_avaliada": "recuperacao_por_categoria",
+      "modalidade_consentimento": "CATEGORIA",
+      "resultado_esperado": "acesso_autorizado",
+      "auditoria_esperada": {
+        "authorized": true,
+        "retrieved": true
+      }
+    },
+    "metricas": {
+      "test_id": "T10",
+      "file_transaction_hash": "0x7cd1ac8f549620003c67f22d373c071b2f13063887e593dc8da57a6f94827e54",
+      "file_block_number": 783,
+      "file_gas_used": 226912,
+      "consent_transaction_hash": "0xc218ac8a08bc5a570835bc03bae5efa44bc6e92ff65844a5abe13baf65777944",
+      "consent_block_number": 785,
+      "consent_gas_used": 163202,
+      "audit_transaction_hash": "0xe42aa752e052860a8d3f5171fcb1fab60b9472a12d420b73284e267e191c471a",
+      "audit_block_number": 786,
+      "audit_gas_used": 189362,
+      "audit_id": 64
+    }
+  },
+  {
+    "test_id": "T11",
+    "nome": "test_T11_categoria_nao_autorizada",
+    "arquivo": "tests.test_escopos",
+    "status": "APROVADO",
+    "duracao_segundos": 0.394,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Categoria não autorizada",
+      "grupo": "controle_acesso",
+      "operacao_avaliada": "validacao_categoria",
+      "modalidade_consentimento": "CATEGORIA",
+      "resultado_esperado": "acesso_negado",
+      "auditoria_esperada": {
+        "authorized": false,
+        "retrieved": false
+      }
+    },
+    "metricas": {
+      "test_id": "T11",
+      "file_transaction_hash": "0x0c548efd1193c2d9d1f0ac06aa47faf23d23b2ec2d32d7198b1081ffe457cf4e",
+      "file_block_number": 790,
+      "file_gas_used": 226900,
+      "consent_transaction_hash": "0x3aebf7913c16bcdf43a9b607ef31856ed4fcdedf43880c6a884958b3e4ef2113",
+      "consent_block_number": 792,
+      "consent_gas_used": 163190,
+      "audit_transaction_hash": "0xd3fcda62bb02735620838849b54faec6b716c8c11b81db1045d394a240d15392",
+      "audit_block_number": 793,
+      "audit_gas_used": 169407,
+      "audit_id": 65
+    }
+  },
+  {
+    "test_id": "T12",
+    "nome": "test_T12_arquivo_especifico_autorizado",
+    "arquivo": "tests.test_escopos",
+    "status": "APROVADO",
+    "duracao_segundos": 0.412,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Arquivo específico autorizado",
+      "grupo": "controle_acesso",
+      "operacao_avaliada": "recuperacao_arquivo_especifico",
+      "modalidade_consentimento": "ARQUIVOS_ESPECIFICOS",
+      "quantidade_arquivos_autorizados": 1,
+      "resultado_esperado": "acesso_autorizado",
+      "auditoria_esperada": {
+        "authorized": true,
+        "retrieved": true
+      }
+    },
+    "metricas": {
+      "test_id": "T12",
+      "file_transaction_hash": "0x2c3a4a259dae8e8938e40caef196145323139bb5d9985330a2cdc42bbaa3b7c6",
+      "file_block_number": 797,
+      "file_gas_used": 226912,
+      "consent_transaction_hash": "0x231d45ccd0099eb7bb864d1ef61a9f2ba4ce6926076c2924db3b72cfb305d5c0",
+      "consent_block_number": 799,
+      "consent_gas_used": 186400,
+      "audit_transaction_hash": "0x315909e291a7ae88eb4f824b0c880f45fbff3ecfdebff2de369226a19626c325",
+      "audit_block_number": 800,
+      "audit_gas_used": 189362,
+      "audit_id": 66
+    }
+  },
+  {
+    "test_id": "T13",
+    "nome": "test_T13_arquivo_especifico_nao_autorizado",
+    "arquivo": "tests.test_escopos",
+    "status": "APROVADO",
+    "duracao_segundos": 0.448,
+    "estado_temporario_revertido": false,
+    "classificacao": {
+      "cenario": "Arquivo específico não autorizado",
+      "grupo": "controle_acesso",
+      "operacao_avaliada": "validacao_arquivo_especifico",
+      "modalidade_consentimento": "ARQUIVOS_ESPECIFICOS",
+      "quantidade_arquivos_autorizados": 1,
+      "resultado_esperado": "acesso_negado",
+      "auditoria_esperada": {
+        "authorized": false,
+        "retrieved": false
+      }
+    },
+    "metricas": {
+      "test_id": "T13",
+      "file_transaction_hash": "0x49b0bfb0619d9fce9b1c3691adb146fc0166abbf16f2b15caad8f013c827b220",
+      "file_block_number": 804,
+      "file_gas_used": 226912,
+      "consent_transaction_hash": "0x2176dbc6bfb86fd68afd513581105feabac2b69df024835c404a1ada712e8b8c",
+      "consent_block_number": 807,
+      "consent_gas_used": 186400,
+      "audit_transaction_hash": "0xcd7e1345e3be0e3816cf7bab380d527192196dabd114bd46a8ed3318d67ac600",
+      "audit_block_number": 808,
+      "audit_gas_used": 169419,
+      "audit_id": 67
+    }
+  }
+]

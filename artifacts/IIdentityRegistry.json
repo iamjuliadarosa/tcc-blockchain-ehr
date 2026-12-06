@@ -1,0 +1,40 @@
+{
+    "contractName": "IIdentityRegistry",
+    "abi": [
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "account",
+                    "type": "address"
+                }
+            ],
+            "name": "getIdentity",
+            "outputs": [
+                {
+                    "internalType": "uint8",
+                    "name": "entityType",
+                    "type": "uint8"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "identifier",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "uint8",
+                    "name": "roles",
+                    "type": "uint8"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "active",
+                    "type": "bool"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        }
+    ],
+    "bytecode": ""
+}

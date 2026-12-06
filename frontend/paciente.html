@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Painel do Paciente - Gestão de RES</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/paciente.js" defer></script>
+</head>
+<body>
+    <div class="painel" id="painel-principal" hidden>
+        <header class="painel-header">
+            <div>
+                <h1>Gestão de Registros de Saúde</h1>
+                <p>Área do paciente</p>
+            </div>
+            <a
+            id="link-painel-profissional"
+            class="botao-navegacao"
+            href="/painel-profissional"
+            hidden
+        >
+            Área profissional
+        </a>
+            <button id="logout" type="button">
+                Sair
+            </button>
+        </header>
+        
+        <main>
+            <section class="painel-card">
+                <h2>Bem-vindo(a)!</h2>
+
+                <p>
+                    Usuário:
+                    <strong id="username">Carregando...</strong>
+                </p>
+
+                <p>
+                    Perfil:
+                    <strong>Paciente</strong>
+                </p>
+            </section>
+
+            
+            <section class="painel-card">
+                <h2>Meus documentos</h2>
+
+                <p>
+                    Consulte os documentos de saúde registrados
+                    em seu nome.
+                </p>
+
+                <div class="tabela-container">
+                    <table class="tabela-consentimentos">
+                        <thead>
+                            <tr>
+                                <th>Categoria</th>
+                                <th>Data do registro</th>
+                                <th>Registrado por</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-documentos">
+                            <tr>
+                                <td colspan="3">
+                                    Carregando documentos...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="mensagem-documentos"
+                role="status"
+                aria-live="polite"></p>
+            </section>
+
+            <section class="painel-card">
+                <h2>Conceder novo consentimento</h2>
+
+                <p>
+                    Defina quem poderá consultar seus registros
+                    eletrônicos de saúde e por quanto tempo.
+                </p>
+
+                <form id="form-conceder-consentimento">
+
+                    <label for="destinatario">
+                        Profissional ou instituição
+                    </label>
+                    <select id="destinatario" required>
+                        <option value="">
+                            Carregando destinatários...
+                        </option>
+                    </select>
+
+                    <label for="tipo-consentimento">
+                        Tipo de acesso
+                    </label>
+                    <select id="tipo-consentimento" required>
+                        <option value="HISTORICO_COMPLETO">
+                            Histórico completo
+                        </option>
+
+                        <option value="CATEGORIA">
+                            Por categoria
+                        </option>
+
+                        <option value="ARQUIVOS_ESPECIFICOS">
+                            Arquivos específicos
+                        </option>
+                    </select>
+
+                    <div id="campo-categoria" hidden>
+                        <label for="categoria-consentimento">
+                            Categoria autorizada
+                        </label>
+
+                        <select id="categoria-consentimento">
+                            <option value="">
+                                Selecione uma categoria
+                            </option>
+                            <option value="RESULTADOS_LABORATORIAIS">
+                                Resultados laboratoriais
+                            </option>
+                            <option value="EXAMES_IMAGEM">
+                                Exames de imagem
+                            </option>
+                            <option value="HISTORICO_MEDICO">
+                                Histórico médico
+                            </option>
+                        </select>
+                    </div>
+
+                    <div id="campo-arquivos" hidden>
+                        <p>Selecione os documentos que poderão ser acessados:</p>
+
+                        <div id="lista-arquivos-consentimento">
+                            Carregando documentos disponíveis...
+                        </div>
+
+                        <p id="mensagem-arquivos-consentimento"
+                        role="status"
+                        aria-live="polite"></p>
+                    </div>
+
+
+                    <label for="validade-consentimento">
+                        Válido até
+                    </label>
+                    <input
+                        type="datetime-local"
+                        id="validade-consentimento"
+                        required
+                    >
+
+                    <button id="botao-conceder" type="submit">
+                        Conceder consentimento
+                    </button>
+
+                    <p id="mensagem-concessao"
+                    role="status"
+                    aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="painel-card">
+                <h2>Meus consentimentos</h2>
+
+                <p>
+                    Consulte as permissões concedidas e revogue
+                    aquelas que não deseja mais manter.
+                </p>
+
+                <div class="tabela-container">
+                    <table class="tabela-consentimentos">
+                        <thead>
+                            <tr>
+                                <th>Consentimento</th>
+                                <th>Tipo de acesso</th>
+                                <th>Expiração</th>
+                                <th>Situação</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-consentimentos">
+                            <tr>
+                                <td colspan="5">
+                                    Carregando consentimentos...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="mensagem-consentimentos"
+                role="status"
+                aria-live="polite"></p>
+            </section>
+
+            <p id="message" role="status"></p>
+        </main>
+    </div>
+</body>
+</html>

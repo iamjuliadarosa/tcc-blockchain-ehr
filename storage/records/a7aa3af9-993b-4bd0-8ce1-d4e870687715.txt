@@ -1,0 +1,1 @@
+Imagem radiologica ficticia para teste de restricao de escopo.

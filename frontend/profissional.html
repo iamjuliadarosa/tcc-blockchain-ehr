@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Profissional - RES</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/profissional.js" defer></script>
+</head>
+<body>
+    <main id="painel-principal" class="painel" hidden>
+        <header class="painel-header">
+            <div>
+                <h1>Gestão de Registros de Saúde</h1>
+                <p>Área do profissional ou instituição de saúde</p>
+            </div>
+            <a
+                id="link-painel-paciente"
+                class="botao-navegacao"
+                href="/painel-paciente"
+                hidden
+            >
+                Área do paciente
+            </a>
+            <button id="logout" type="button">Sair</button>
+        </header>
+
+        <section class="painel-card">
+            <h2>Minha conta</h2>
+            <p>Usuário: <strong id="username">Carregando...</strong></p>
+        </section>
+
+        <section class="painel-card">
+            <h2>Registrar documento clínico</h2>
+            <p>
+                Informe o usuário do paciente e selecione
+                o documento que deseja registrar.
+            </p>
+
+            <form id="form-documento">
+                <label for="username-paciente">
+                    Nome de usuário do paciente
+                </label>
+                <input
+                    id="username-paciente"
+                    name="username_paciente"
+                    type="text"
+                    required
+                    autocomplete="off"
+                    placeholder="Ex.: paciente_teste"
+                >
+
+                <label for="categoria-documento">
+                    Categoria do documento
+                </label>
+                <select
+                    id="categoria-documento"
+                    name="categoria"
+                    required
+                >
+                    <option value="">Selecione uma categoria</option>
+                    <option value="RESULTADOS_LABORATORIAIS">
+                        Resultados laboratoriais
+                    </option>
+                    <option value="EXAMES_IMAGEM">
+                        Exames de imagem
+                    </option>
+                    <option value="HISTORICO_MEDICO">
+                        Histórico médico
+                    </option>
+                </select>
+
+                <label for="arquivo-documento">
+                    Selecionar documento
+                </label>
+                <input
+                    id="arquivo-documento"
+                    name="arquivo"
+                    type="file"
+                    required
+                >
+
+                <p>Limite de tamanho: 10 MiB.</p>
+
+                <button id="botao-registrar" type="submit">
+                    Registrar documento
+                </button>
+
+                <p
+                    id="mensagem-documento"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+            </form>
+        </section>
+
+        <section class="painel-card">
+            <h2>Consentimentos recebidos</h2>
+
+            <p>
+                Consulte as autorizações concedidas pelos pacientes
+                para acesso aos seus registros de saúde.
+            </p>
+
+            <div class="tabela-container">
+                <table class="tabela-consentimentos">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Tipo de acesso</th>
+                            <th>Validade</th>
+                            <th>Situação</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-consentimentos-recebidos">
+                        <tr>
+                            <td colspan="5">
+                                Carregando consentimentos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p
+                id="mensagem-consentimentos-recebidos"
+                role="status"
+                aria-live="polite"
+            ></p>
+        </section>
+
+        <section class="painel-card" id="secao-documentos-autorizados" hidden>
+            <h2>Documentos autorizados</h2>
+
+            <p id="descricao-consentimento-selecionado"></p>
+
+            <div class="tabela-container">
+                <table class="tabela-consentimentos">
+                    <thead>
+                        <tr>
+                            <th>Categoria</th>
+                            <th>Data do registro</th>
+                            <th>Registrado por</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-documentos-autorizados"></tbody>
+                </table>
+            </div>
+
+            <p
+                id="mensagem-documentos-autorizados"
+                role="status"
+                aria-live="polite"
+            ></p>
+        </section>
+
+        <section class="painel-card" id="secao-visualizacao" hidden>
+            <h2>Visualização do documento</h2>
+
+            <p id="informacoes-documento"></p>
+
+            
+            <div id="visualizador-documento">
+
+                <!-- Visualização de arquivos de texto -->
+                <pre id="conteudo-documento" hidden></pre>
+
+                <!-- Visualização de arquivos PDF -->
+                <iframe
+                    id="visualizador-pdf"
+                    title="Visualização do documento PDF"
+                    hidden
+                ></iframe>
+
+            </div>
+
+
+            <p id="mensagem-visualizacao"
+            role="status"
+            aria-live="polite"></p>
+
+            <button type="button" id="fechar-visualizacao">
+                Fechar visualização
+            </button>
+        </section>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,241 @@
+{
+    "contractName": "AccessAudit",
+    "abi": [
+        {
+            "inputs": [],
+            "stateMutability": "nonpayable",
+            "type": "constructor"
+        },
+        {
+            "anonymous": false,
+            "inputs": [
+                {
+                    "indexed": true,
+                    "internalType": "uint256",
+                    "name": "accessId",
+                    "type": "uint256"
+                },
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "patient",
+                    "type": "address"
+                },
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "requester",
+                    "type": "address"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "bytes32",
+                    "name": "fileId",
+                    "type": "bytes32"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "uint256",
+                    "name": "consentId",
+                    "type": "uint256"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "bool",
+                    "name": "authorized",
+                    "type": "bool"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "bool",
+                    "name": "retrieved",
+                    "type": "bool"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "uint256",
+                    "name": "timestamp",
+                    "type": "uint256"
+                }
+            ],
+            "name": "AccessRegistered",
+            "type": "event"
+        },
+        {
+            "anonymous": false,
+            "inputs": [
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "service",
+                    "type": "address"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "bool",
+                    "name": "authorized",
+                    "type": "bool"
+                }
+            ],
+            "name": "ServiceAuthorizationChanged",
+            "type": "event"
+        },
+        {
+            "inputs": [],
+            "name": "administrator",
+            "outputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ],
+            "name": "authorizedServices",
+            "outputs": [
+                {
+                    "internalType": "bool",
+                    "name": "",
+                    "type": "bool"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "accessId",
+                    "type": "uint256"
+                }
+            ],
+            "name": "getAccessRecord",
+            "outputs": [
+                {
+                    "internalType": "address",
+                    "name": "patient",
+                    "type": "address"
+                },
+                {
+                    "internalType": "address",
+                    "name": "requester",
+                    "type": "address"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "fileId",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "consentId",
+                    "type": "uint256"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "authorized",
+                    "type": "bool"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "retrieved",
+                    "type": "bool"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "timestamp",
+                    "type": "uint256"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [],
+            "name": "getTotalAccessRecords",
+            "outputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "",
+                    "type": "uint256"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "patient",
+                    "type": "address"
+                },
+                {
+                    "internalType": "address",
+                    "name": "requester",
+                    "type": "address"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "fileId",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "consentId",
+                    "type": "uint256"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "authorized",
+                    "type": "bool"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "retrieved",
+                    "type": "bool"
+                }
+            ],
+            "name": "registerAccess",
+            "outputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "",
+                    "type": "uint256"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "service",
+                    "type": "address"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "authorized",
+                    "type": "bool"
+                }
+            ],
+            "name": "setAuthorizedService",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        }
+    ],
+    "bytecode": "6080806040523461002c5760016002555f80546001600160a01b0319163317905561061490816100318239f35b5f80fdfe608060409080825260049081361015610016575f80fd5b5f3560e01c9081633920fe381461050b575080633d0ad1191461040e578063490b2ef6146103d0578063ac7bf07914610394578063f53d0a8e1461036d5763fc11b0c014610062575f80fd5b346103695760c03660031901126103695761007b6105c8565b916001600160a01b03916024803584811692919083900361036957604480359160649081359060843595861515938488036103695760a4359586159889158098036103695760019d335f5260209e8f5260ff8d5f20541615610331578d16998a15610300578b156102cd57891561029c579088610294575b501561025e575050600254995f198b1461024c5760018b0160025589519261010084019084821067ffffffffffffffff83111761023a57509260068c878f9960a099968f998f9d8f9e869f7febb84fae8c235f83d8db471837f58151e93553e2aa2b912657a8a10aefcdbccc9f9a8e849f889f9d60e0889f8f90600394528d81528281019687528481019788526060810198895260808101998a5260a081019c8d5260c081019b8c52019b428d525f52525f209a518b558060018c019251169160a06bffffffffffffffffffffffff901b928382541617905560028b019251169082541617905551600388015551908601556102026005860192511515839060ff801983541691151516179055565b51815461ff00191690151560081b61ff00161790555191015589519384528b840152828901526060820152426080820152a451908152f35b634e487b7160e01b5f90815260418552fd5b50601190634e487b7160e01b5f52525ffd5b601675155b985d5d1a1bdc9a5e9959081c995d1c9a595d985b60521b92948e8d519562461bcd60e51b8752860152840152820152fd5b90505f6100f3565b5050600f6e125b9d985b1a5908199a5b19481251608a1b92948e8d519562461bcd60e51b8752860152840152820152fd5b505060117024b73b30b634b2103932b8bab2b9ba32b960791b92948e8d519562461bcd60e51b8752860152840152820152fd5b5050600f6e125b9d985b1a59081c185d1a595b9d608a1b92948e8d519562461bcd60e51b8752860152840152820152fd5b505060167514d95c9d9a58d9481b9bdd08185d5d1a1bdc9a5e995960521b92948e8d519562461bcd60e51b8752860152840152820152fd5b5f80fd5b8234610369575f366003190112610369575f5490516001600160a01b039091168152602090f35b8234610369576020366003190112610369576020906001600160a01b036103b96105c8565b165f526001825260ff815f20541690519015158152f35b509034610369575f366003190112610369576002545f198101919082116103fb576020925051908152f35b601183634e487b7160e01b5f525260245ffd5b5090346103695780600319360112610369576104286105c8565b9060243580151592838203610369575f546001600160a01b039190821633036104d4571693841561049f5750916020916104987f23c6558976039a4bdf41b32ac510e11062d639dfe4b23d50e8d633cd22cbc22894865f5260018552825f209060ff801983541691151516179055565b51908152a2005b606490602084519162461bcd60e51b8352820152600f60248201526e496e76616c6964207365727669636560881b6044820152fd5b835162461bcd60e51b815260208188015260116024820152702737ba1030b236b4b734b9ba3930ba37b960791b6044820152606490fd5b839150346103695760203660031901126103695782355f526003602052815f209081541561059457509160ff60e09360018060a01b03938460018301541694600283015416936003830154908301549160066005850154940154958151978852602088015286015260608501528181161515608085015260081c16151560a083015260c0820152f35b62461bcd60e51b8152602084820152601060248201526f149958dbdc99081b9bdd08199bdd5b9960821b6044820152606490fd5b600435906001600160a01b03821682036103695756fea2646970667358221220b305add420eb33be34f19321d4804c608049ae7834f95b30248b895c6ab103b264736f6c63430008180033"
+}

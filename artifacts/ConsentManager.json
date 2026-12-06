@@ -1,0 +1,270 @@
+{
+    "contractName": "ConsentManager",
+    "abi": [
+        {
+            "anonymous": false,
+            "inputs": [
+                {
+                    "indexed": true,
+                    "internalType": "uint256",
+                    "name": "consentId",
+                    "type": "uint256"
+                },
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "patient",
+                    "type": "address"
+                },
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "recipient",
+                    "type": "address"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "enum ConsentManager.ConsentType",
+                    "name": "consentType",
+                    "type": "uint8"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "bytes32",
+                    "name": "category",
+                    "type": "bytes32"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "uint256",
+                    "name": "expiresAt",
+                    "type": "uint256"
+                }
+            ],
+            "name": "ConsentGranted",
+            "type": "event"
+        },
+        {
+            "anonymous": false,
+            "inputs": [
+                {
+                    "indexed": true,
+                    "internalType": "uint256",
+                    "name": "consentId",
+                    "type": "uint256"
+                },
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "patient",
+                    "type": "address"
+                }
+            ],
+            "name": "ConsentRevoked",
+            "type": "event"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "consentId",
+                    "type": "uint256"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "requestedFileId",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "requestedCategory",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "address",
+                    "name": "filePatient",
+                    "type": "address"
+                }
+            ],
+            "name": "authorizeAccess",
+            "outputs": [
+                {
+                    "internalType": "bool",
+                    "name": "",
+                    "type": "bool"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "consentId",
+                    "type": "uint256"
+                }
+            ],
+            "name": "checkConsent",
+            "outputs": [
+                {
+                    "internalType": "bool",
+                    "name": "",
+                    "type": "bool"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "consentId",
+                    "type": "uint256"
+                }
+            ],
+            "name": "getConsentStatus",
+            "outputs": [
+                {
+                    "internalType": "address",
+                    "name": "patient",
+                    "type": "address"
+                },
+                {
+                    "internalType": "address",
+                    "name": "recipient",
+                    "type": "address"
+                },
+                {
+                    "internalType": "enum ConsentManager.ConsentType",
+                    "name": "consentType",
+                    "type": "uint8"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "category",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "bytes32[]",
+                    "name": "fileIds",
+                    "type": "bytes32[]"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "expiresAt",
+                    "type": "uint256"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "active",
+                    "type": "bool"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "valid",
+                    "type": "bool"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "recipient",
+                    "type": "address"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "category",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "expiresAt",
+                    "type": "uint256"
+                }
+            ],
+            "name": "grantCategoryAccess",
+            "outputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "",
+                    "type": "uint256"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "recipient",
+                    "type": "address"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "expiresAt",
+                    "type": "uint256"
+                }
+            ],
+            "name": "grantFullAccess",
+            "outputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "",
+                    "type": "uint256"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "recipient",
+                    "type": "address"
+                },
+                {
+                    "internalType": "bytes32[]",
+                    "name": "fileIds",
+                    "type": "bytes32[]"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "expiresAt",
+                    "type": "uint256"
+                }
+            ],
+            "name": "grantSpecificFiles",
+            "outputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "",
+                    "type": "uint256"
+                }
+            ],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "uint256",
+                    "name": "consentId",
+                    "type": "uint256"
+                }
+            ],
+            "name": "revokeConsent",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        }
+    ],
+    "bytecode": "6080806040523461001a5760015f556109f4908161001f8239f35b5f80fdfe60406080815260049081361015610014575f80fd5b5f3560e01c80630ab84ae9146106a457806316a0042c146105b8578063268256ea14610494578063879a81b0146102265780638f4aa309146101eb578063a50e3273146100935763e89a380d14610069575f80fd5b3461008f57602036600319011261008f57610086602092356108d7565b90519015158152f35b5f80fd5b503461008f576020908160031936011261008f57823592835f52600193849160018552835f209060018060a01b03958660018401541691600284015460ff8160a01c16600386015490838701998a94866100f960ff600660058d01549c0154169b6108d7565b9b83519082829954928381520191829f5f52835f20915f5b8281106101d65750505050879003601f01601f191687019d905067ffffffffffffffff8e11878f10176101c357878e91828552610100978884019b84521691015260038310156101b057508b015260608a01526080890152519182905261012087019591905f5b82811061019d575050505084955060a0850152151560c0840152151560e08301520390f35b8351885296810196928101928901610178565b602190634e487b7160e01b5f525260245ffd5b604182634e487b7160e01b5f525260245ffd5b835485528c9590940193928101928101610111565b503461008f57608036600319011261008f57606435916001600160a01b038316830361008f57602092610086916044359060243590356107ea565b50903461008f57606036600319011261008f57610241610779565b9160249283359267ffffffffffffffff9485851161008f573660238601121561008f578482013595861161008f57808501948136918860051b01011161008f5760449060443592610292848661095b565b8715610461575f5496926102a58861078f565b5f908155888152600160208181528983208b815580830180546001600160a01b031916331790556002810180546001600160a81b0319166001600160a01b03909b169a8b17600160a11b1790556005810189905560068101805460ff191684179055919b90969185019390925b83811061035c5760208c8c8c8c825190600282525f8683015283820152837f1f21ae8d1206cbc7a4dad2c2ffa82a601dbf8ad5d42a93e5c2c9685ccacdc36b60603393a451908152f35b6103678185856107b1565b351561042e575f5b8181106103d557506103828185856107b1565b358554680100000000000000008110156103c357906103a88f93928481018955886107d5565b819291549060031b91821b915f19901b191617905501610312565b88604189634e487b7160e01b5f52525ffd5b6103e08286866107b1565b356103ec8287876107b1565b35146103f9578d0161036f565b8b5162461bcd60e51b81528088018a90526011818a015270111d5c1b1a58d85d1948199a5b19481251607a1b81850152606490fd5b50846e125b9d985b1a5908199a5b19481251608a1b606492600f898b8f519562461bcd60e51b8752860152840152820152fd5b600f606492602088519362461bcd60e51b85528401528201526e115b5c1d1e48199a5b19481b1a5cdd608a1b6044820152fd5b50903461008f57606036600319011261008f576104af610779565b9160243592604435926104c2848361095b565b841561058257506020935f54936104d88561078f565b5f55845f52600186526006845f2086815560018101336bffffffffffffffffffffffff60a01b825416179055600281019460018060a01b031694600160a01b866affffffffffffffffffffff60a81b8354161717905583600382015582600582015501600160ff19825416179055835191600183528683015283820152837f1f21ae8d1206cbc7a4dad2c2ffa82a601dbf8ad5d42a93e5c2c9685ccacdc36b60603393a451908152f35b606490602084519162461bcd60e51b8352820152601060248201526f496e76616c69642063617465676f727960801b6044820152fd5b50903461008f57602036600319011261008f57803591825f526001602052805f2060018060a01b03600182015416330361066f576006019182549160ff83161561062c57505060ff1916905533907fbdf496d41407769ff71ececae6537542760506406fb62a651e7ac685c637bd835f80a3005b906020606492519162461bcd60e51b8352820152601860248201527f436f6e73656e7420616c726561647920696e61637469766500000000000000006044820152fd5b815162461bcd60e51b8152602081850152600f60248201526e139bdd081d1a19481c185d1a595b9d608a1b6044820152606490fd5b503461008f578060031936011261008f576020906106c0610779565b90602435916106cf838261095b565b5f54926106db8461078f565b5f55835f52600185526006835f2085815560018101336bffffffffffffffffffffffff60a01b825416179055600281019360018060a01b031693846affffffffffffffffffffff60a81b82541617905582600582015501600160ff198254161790558251905f82525f8683015283820152837f1f21ae8d1206cbc7a4dad2c2ffa82a601dbf8ad5d42a93e5c2c9685ccacdc36b60603393a451908152f35b600435906001600160a01b038216820361008f57565b5f19811461079d5760010190565b634e487b7160e01b5f52601160045260245ffd5b91908110156107c15760051b0190565b634e487b7160e01b5f52603260045260245ffd5b80548210156107c1575f5260205f2001905f90565b91825f526001938460205261080260405f20946108d7565b156108c3576002840154906001600160a01b0333818416036108cc578087870154169116036108c35760ff9060a01c1660039160038210156108af5781156108a75785821461089a575060021461085c575b505050505f90565b60045f93018054935b848110610873575050610854565b80846108808893856107d5565b905490861b1c146108915701610865565b50505050505090565b9450505050600301541490565b505050505090565b634e487b7160e01b5f52602160045260245ffd5b50505050505f90565b505050505050505f90565b5f52600160205260405f2060018060a01b036001820154161515908161090c575b81610901575090565b600591500154421090565b600681015460ff1691506108f8565b1561092257565b60405162461bcd60e51b8152602060048201526011602482015270125b9d985b1a59081c9958da5c1a595b9d607a1b6044820152606490fd5b61097b906001600160a01b031661097381151561091b565b33141561091b565b42101561098457565b60405162461bcd60e51b815260206004820152601260248201527124b73b30b634b21032bc3834b930ba34b7b760711b6044820152606490fdfea264697066735822122004ef835c47a154b85202c055f5ecc1188fad4f432eb80a55115ebad0fec1e38964736f6c63430008180033"
+}

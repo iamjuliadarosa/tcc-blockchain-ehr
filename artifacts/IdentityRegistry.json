@@ -1,0 +1,362 @@
+{
+    "contractName": "IdentityRegistry",
+    "abi": [
+        {
+            "inputs": [],
+            "stateMutability": "nonpayable",
+            "type": "constructor"
+        },
+        {
+            "anonymous": false,
+            "inputs": [
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "account",
+                    "type": "address"
+                }
+            ],
+            "name": "IdentityDeactivated",
+            "type": "event"
+        },
+        {
+            "anonymous": false,
+            "inputs": [
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "professional",
+                    "type": "address"
+                },
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "institution",
+                    "type": "address"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "bool",
+                    "name": "active",
+                    "type": "bool"
+                }
+            ],
+            "name": "InstitutionLinkChanged",
+            "type": "event"
+        },
+        {
+            "anonymous": false,
+            "inputs": [
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "account",
+                    "type": "address"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "bytes32",
+                    "name": "identifier",
+                    "type": "bytes32"
+                }
+            ],
+            "name": "InstitutionRegistered",
+            "type": "event"
+        },
+        {
+            "anonymous": false,
+            "inputs": [
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "account",
+                    "type": "address"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "bytes32",
+                    "name": "identifier",
+                    "type": "bytes32"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "uint8",
+                    "name": "roles",
+                    "type": "uint8"
+                }
+            ],
+            "name": "PersonRegistered",
+            "type": "event"
+        },
+        {
+            "anonymous": false,
+            "inputs": [
+                {
+                    "indexed": true,
+                    "internalType": "address",
+                    "name": "account",
+                    "type": "address"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "uint8",
+                    "name": "roles",
+                    "type": "uint8"
+                }
+            ],
+            "name": "RoleChanged",
+            "type": "event"
+        },
+        {
+            "inputs": [],
+            "name": "PATIENT",
+            "outputs": [
+                {
+                    "internalType": "uint8",
+                    "name": "",
+                    "type": "uint8"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [],
+            "name": "PROFESSIONAL",
+            "outputs": [
+                {
+                    "internalType": "uint8",
+                    "name": "",
+                    "type": "uint8"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [],
+            "name": "admin",
+            "outputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "account",
+                    "type": "address"
+                }
+            ],
+            "name": "deactivateIdentity",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "account",
+                    "type": "address"
+                }
+            ],
+            "name": "getIdentity",
+            "outputs": [
+                {
+                    "internalType": "enum IdentityRegistry.EntityType",
+                    "name": "entityType",
+                    "type": "uint8"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "identifier",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "uint8",
+                    "name": "roles",
+                    "type": "uint8"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "active",
+                    "type": "bool"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ],
+            "name": "identities",
+            "outputs": [
+                {
+                    "internalType": "enum IdentityRegistry.EntityType",
+                    "name": "entityType",
+                    "type": "uint8"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "identifier",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "uint8",
+                    "name": "roles",
+                    "type": "uint8"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "active",
+                    "type": "bool"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                },
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ],
+            "name": "institutionLinks",
+            "outputs": [
+                {
+                    "internalType": "bool",
+                    "name": "",
+                    "type": "bool"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "professional",
+                    "type": "address"
+                },
+                {
+                    "internalType": "address",
+                    "name": "institution",
+                    "type": "address"
+                }
+            ],
+            "name": "isProfessionalOfInstitution",
+            "outputs": [
+                {
+                    "internalType": "bool",
+                    "name": "",
+                    "type": "bool"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "account",
+                    "type": "address"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "identifier",
+                    "type": "bytes32"
+                }
+            ],
+            "name": "registerInstitution",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "account",
+                    "type": "address"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "identifier",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "uint8",
+                    "name": "roles",
+                    "type": "uint8"
+                }
+            ],
+            "name": "registerPerson",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "professional",
+                    "type": "address"
+                },
+                {
+                    "internalType": "address",
+                    "name": "institution",
+                    "type": "address"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "active",
+                    "type": "bool"
+                }
+            ],
+            "name": "setInstitutionLink",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "account",
+                    "type": "address"
+                },
+                {
+                    "internalType": "uint8",
+                    "name": "roles",
+                    "type": "uint8"
+                }
+            ],
+            "name": "setPersonRoles",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        }
+    ],
+    "bytecode": "6080806040523461002857600280546001600160a01b03191633179055610b6a908161002d8239f35b5f80fdfe6080604081815260049182361015610015575f80fd5b5f3560e01c9081630378752b146108fa575080630d1aa21d146107b25780631f500061146107975780632fea7b811461026c57806336ca498d14610536578063402bf4291461042557806387fd2f0e14610313578063a6b10174146102c5578063f653b81e1461026c578063f77a325d146101ed578063f851a440146101c55763fb733741146100a3575f80fd5b346101c157806003193601126101c1576100bb610913565b906100c4610929565b6001600160a01b039283165f818152602081905283812094909216808352918390206002850154600881901c60ff169586610194575b5085610187575b5084610175575b84610143575b506020945083610123575b5050519015158152f35b5f908152600185528281209181529084528181205460ff16925080610119565b60ff91945054169360038510156101625750600260209414925f61010e565b602190634e487b7160e01b5f525260245ffd5b600281015460081c60ff169450610108565b600216151594505f610101565b60ff919650541660038110156101ae57600114945f6100fa565b602187634e487b7160e01b5f525260245ffd5b5f80fd5b50346101c1575f3660031901126101c15760025490516001600160a01b039091168152602090f35b50346101c15760203660031901126101c1576002610209610913565b81546001600160a01b039190610222908316331461097f565b1691825f525f6020525f2001805461023f60ff8260081c16610af3565b61ff00191690557f9ef8527b52e59def2f1a602e6386c47ec3bdc02ed00c5b9238b696880f36e1005f80a2005b50346101c15760203660031901126101c1576001600160a01b0361028e610913565b165f525f602052805f206102c160ff8254169260026001840154930154905193849360ff808460081c169316918561093f565b0390f35b50346101c157806003193601126101c1576020906102e1610913565b6102e9610929565b9060018060a01b038091165f5260018452825f2091165f52825260ff815f20541690519015158152f35b50346101c157806003193601126101c15761032c610913565b906024359160ff83168093036101c1576002546001600160a01b039190610356908316331461097f565b1692835f525f602052815f20600281019160ff83549261037a828560081c16610af3565b54166003811015610412576001036103e05750918391826020947f3cdc6ed770815602e888513518c6a3c86c2238544ea0e0086d6647e30b387afe961515806103d5575b6103c790610a37565b60ff191617905551908152a2005b5060038211156103be565b606490602085519162461bcd60e51b8352820152600c60248201526b2737ba1030903832b939b7b760a11b6044820152fd5b602182634e487b7160e01b5f525260245ffd5b50346101c157806003193601126101c15761043e610913565b60025460243592916001600160a01b039161045c908316331461097f565b16926104698415156109b8565b6104748315156109f6565b835f525f60205261049160ff6002845f20015460081c1615610a73565b610499610abf565b90600282526020820190848252838301925f8452606081019260018452875f525f602052855f2091519260038410156101625750815460ff93841660ff19909116178255516001820155925160029093018054925161ffff19909316939091169290921790151560081b61ff0016179055519081527fd4ac4a8d38dc8948a127f15bb97a077e036fc54dd5cc5c6577df16007f5f3df990602090a2005b50346101c15760603660031901126101c157610550610913565b610558610929565b926044928335918215158093036101c1576002546001600160a01b03948591610584908316331461097f565b1694855f526020945f8652835f20971696875f52835f2060028201549160ff8360081c161561075c5760ff600283015460081c1615610722575460ff16600381101561070f576001036106cd575460ff1660038110156106ba576002036106795760021615610639575050907fa1f4178b4fe671ad63bfca97209adac72a2598e0ada46feeab269be3d4166fe09291845f5260018352805f20865f528352805f2060ff1981541660ff841617905551908152a3005b7f4964656e74697479206973206e6f742070726f66657373696f6e616c000000009085606494519362461bcd60e51b8552840152601c6024840152820152fd5b507f496e76616c696420696e737469747574696f6e20656e746974790000000000009085606494519362461bcd60e51b8552840152601a6024840152820152fd5b602184634e487b7160e01b5f525260245ffd5b845162461bcd60e51b8152808501889052601b60248201527f496e76616c69642070726f66657373696f6e616c20656e74697479000000000081850152606490fd5b602185634e487b7160e01b5f525260245ffd5b855162461bcd60e51b81528086018990526015602482015274125b9cdd1a5d1d5d1a5bdb881b9bdd08199bdd5b99605a1b81860152606490fd5b855162461bcd60e51b81528086018990526016602482015275141c9bd9995cdcda5bdb985b081b9bdd08199bdd5b9960521b81860152606490fd5b50346101c1575f3660031901126101c1576020905160018152f35b50346101c15760603660031901126101c1576107cc610913565b906024356044359260ff84168094036101c1576002546001600160a01b0391906107f9908316331461097f565b16926108068415156109b8565b6108118215156109f6565b801515806108ef575b61082390610a37565b835f525f60205261084060ff6002855f20015460081c1615610a73565b610848610abf565b9460018652602086019083825284870196838852606081019260018452875f525f602052865f20915192600384101561016257509160ff60026108e295937fbd11ff5cd2d0e79e8d45ceb9058fc4fd48ffc4334255f40068abf4a3eeddc8cf9a9b9583199484868454169116178255516001820155019351169083541617825551151561ff00825491151560081b169061ff001916179055565b82519182526020820152a2005b50600381111561081a565b346101c1575f3660031901126101c15780600260209252f35b600435906001600160a01b03821682036101c157565b602435906001600160a01b03821682036101c157565b929493906080840195600382101561096b5760609360ff92865260208601521660408401521515910152565b634e487b7160e01b5f52602160045260245ffd5b1561098657565b60405162461bcd60e51b815260206004820152600a60248201526927b7363c9030b236b4b760b11b6044820152606490fd5b156109bf57565b60405162461bcd60e51b815260206004820152600f60248201526e496e76616c6964206164647265737360881b6044820152606490fd5b156109fd57565b60405162461bcd60e51b815260206004820152601260248201527124b73b30b634b21034b232b73a34b334b2b960711b6044820152606490fd5b15610a3e57565b60405162461bcd60e51b815260206004820152600d60248201526c496e76616c696420726f6c657360981b6044820152606490fd5b15610a7a57565b60405162461bcd60e51b815260206004820152601b60248201527f4964656e7469747920616c7265616479207265676973746572656400000000006044820152606490fd5b604051906080820182811067ffffffffffffffff821117610adf57604052565b634e487b7160e01b5f52604160045260245ffd5b15610afa57565b60405162461bcd60e51b81526020600482015260126024820152711259195b9d1a5d1e481b9bdd08199bdd5b9960721b6044820152606490fdfea2646970667358221220ad30ec586c2b0953467577f36c55c9bf8a0c5ef16cc121557db6b71bdb4db68764736f6c63430008180033"
+}

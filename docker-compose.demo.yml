@@ -1,0 +1,66 @@
+services:
+  ganache:
+    image: trufflesuite/ganache:latest
+    command:
+      - "--host=0.0.0.0"
+      - "--port=8545"
+      - "--wallet.deterministic=true"
+      - "--database.dbPath=/ganache-data"
+    volumes:
+      - prenatal_blockchain:/ganache-data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').request('http://127.0.0.1:8545', {method:'POST'}, r => process.exit(r.statusCode < 500 ? 0 : 1)).end()"
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    command:
+      - uvicorn
+      - backend.main:app
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+    depends_on:
+      ganache:
+        condition: service_healthy
+    environment:
+      GANACHE_URL: http://ganache:8545
+      WALLET_ENCRYPTION_KEY: ${WALLET_ENCRYPTION_KEY:?Defina WALLET_ENCRYPTION_KEY no ambiente ou .env}
+      PYTHONDONTWRITEBYTECODE: "1"
+      ALLOWED_ORIGINS: "http://localhost:8001,http://127.0.0.1:8001"
+    volumes:
+      - type: bind
+        source: .
+        target: /app
+        read_only: true
+      - type: volume
+        source: prenatal_deployments
+        target: /app/deployments
+        volume:
+          nocopy: true
+      - type: volume
+        source: prenatal_data
+        target: /app/data
+        volume:
+          nocopy: true
+      - type: volume
+        source: prenatal_storage
+        target: /app/storage
+        volume:
+          nocopy: true
+    working_dir: /app
+    ports:
+      - "127.0.0.1:8001:8000"
+
+volumes:
+  prenatal_blockchain:
+  prenatal_deployments:
+  prenatal_data:
+  prenatal_storage:

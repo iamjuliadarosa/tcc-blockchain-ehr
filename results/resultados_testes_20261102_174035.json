@@ -1,0 +1,74 @@
+[
+    {
+        "test_id": "T01",
+        "description": "Profissional diferente tenta acessar",
+        "status": "APROVADO",
+        "expected": "False",
+        "obtained": "False",
+        "execution_time_ms": 7.239,
+        "gas_used": null,
+        "gas_price_wei": null,
+        "transaction_cost_wei": null,
+        "timestamp_utc": "2026-11-02T17:40:34.767541+00:00"
+    },
+    {
+        "test_id": "T02",
+        "description": "Acesso com consentimento expirado",
+        "status": "APROVADO",
+        "expected": "False",
+        "obtained": "False",
+        "execution_time_ms": 6.355,
+        "gas_used": null,
+        "gas_price_wei": null,
+        "transaction_cost_wei": null,
+        "timestamp_utc": "2026-11-02T17:40:34.812193+00:00"
+    },
+    {
+        "test_id": "T03",
+        "description": "Outro paciente tenta revogar consentimento",
+        "status": "APROVADO",
+        "expected": "True",
+        "obtained": "True",
+        "execution_time_ms": 8.413,
+        "gas_used": 24148,
+        "gas_price_wei": 8420362,
+        "transaction_cost_wei": 203334901576,
+        "timestamp_utc": "2026-11-02T17:40:34.855154+00:00"
+    },
+    {
+        "test_id": "T04",
+        "description": "Profissional concede consentimento em seu proprio nome",
+        "status": "APROVADO",
+        "expected": "True",
+        "obtained": "True",
+        "execution_time_ms": 35.019,
+        "gas_used": 164177,
+        "gas_price_wei": 7369512,
+        "transaction_cost_wei": 1209904371624,
+        "timestamp_utc": "2026-11-02T17:40:34.897978+00:00"
+    },
+    {
+        "test_id": "T05",
+        "description": "Revogar um consentimento ja revogado",
+        "status": "APROVADO",
+        "expected": "True",
+        "obtained": "True",
+        "execution_time_ms": 8.839,
+        "gas_used": 26306,
+        "gas_price_wei": 4953669,
+        "transaction_cost_wei": 130311216714,
+        "timestamp_utc": "2026-11-02T17:40:34.963115+00:00"
+    },
+    {
+        "test_id": "T06",
+        "description": "Profissional tenta acessar escopo diferente",
+        "status": "APROVADO",
+        "expected": "False",
+        "obtained": "False",
+        "execution_time_ms": 6.679,
+        "gas_used": null,
+        "gas_price_wei": null,
+        "transaction_cost_wei": null,
+        "timestamp_utc": "2026-11-02T17:40:35.005001+00:00"
+    }
+]

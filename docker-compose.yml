@@ -1,0 +1,60 @@
+services:
+  ganache:
+    image: trufflesuite/ganache:latest
+
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8545"
+      - --database.dbPath
+      - /ganache-data
+
+    ports:
+      - "8545:8545"
+
+    volumes:
+      - ganache_data:/ganache-data
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').request('http://127.0.0.1:8545', {method:'POST'}, r => process.exit(r.statusCode < 500 ? 0 : 1)).end()"
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    command:
+      - uvicorn
+      - backend.main:app
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+
+    depends_on:
+      ganache:
+        condition: service_healthy
+
+    environment:
+      GANACHE_URL: http://ganache:8545
+      WALLET_ENCRYPTION_KEY: ${WALLET_ENCRYPTION_KEY}
+
+    volumes:
+      - .:/app
+
+    ports:
+      - "8000:8000"
+
+    stdin_open: true
+    tty: true
+
+volumes:
+  ganache_data:

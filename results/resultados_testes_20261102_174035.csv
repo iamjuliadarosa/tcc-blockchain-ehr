@@ -1,0 +1,7 @@
+test_id,description,status,expected,obtained,execution_time_ms,gas_used,gas_price_wei,transaction_cost_wei,timestamp_utc
+T01,Profissional diferente tenta acessar,APROVADO,False,False,7.239,,,,2026-11-02T17:40:34.767541+00:00
+T02,Acesso com consentimento expirado,APROVADO,False,False,6.355,,,,2026-11-02T17:40:34.812193+00:00
+T03,Outro paciente tenta revogar consentimento,APROVADO,True,True,8.413,24148,8420362,203334901576,2026-11-02T17:40:34.855154+00:00
+T04,Profissional concede consentimento em seu proprio nome,APROVADO,True,True,35.019,164177,7369512,1209904371624,2026-11-02T17:40:34.897978+00:00
+T05,Revogar um consentimento ja revogado,APROVADO,True,True,8.839,26306,4953669,130311216714,2026-11-02T17:40:34.963115+00:00
+T06,Profissional tenta acessar escopo diferente,APROVADO,False,False,6.679,,,,2026-11-02T17:40:35.005001+00:00
