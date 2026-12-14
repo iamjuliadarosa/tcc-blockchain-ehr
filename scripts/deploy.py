@@ -89,6 +89,31 @@ addresses["AccessAudit"] = deploy_contract(
     "AccessAudit"
 )
 
+# Autoriza a carteira do backend a registrar auditorias
+with open("artifacts/AccessAudit.json", "r") as file:
+    audit_artifact = json.load(file)
+
+access_audit = w3.eth.contract(
+    address=addresses["AccessAudit"],
+    abi=audit_artifact["abi"]
+)
+
+tx = access_audit.functions.setAuthorizedService(
+    deployer,
+    True
+).transact({
+    "from": deployer
+})
+
+receipt = w3.eth.wait_for_transaction_receipt(tx)
+
+if receipt.status != 1:
+    raise RuntimeError(
+        "Falha ao autorizar o servico de auditoria."
+    )
+
+print("Servico de auditoria autorizado:", deployer)
+
 with open("deployments/addresses.json", "w") as file:
     json.dump(addresses, file, indent=4)
 

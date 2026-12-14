@@ -51,6 +51,16 @@ consultar as contas disponíveis no Ganache
 docker compose run --rm app python -c "from backend.services.blockchain_service import w3; print('\n'.join(w3.eth.accounts))"
 ```
 
+para conferir os eventos disponíveis no contrato
+```
+docker compose run --rm app python -c "from backend.services.blockchain_service import access_audit; print('=== EVENTOS DO ACCESSAUDIT ==='); [(print('Evento:',item['name']),print('Campos:',[(campo['name'],campo['type'],campo.get('indexed',False)) for campo in item['inputs']])) for item in access_audit.abi if item['type']=='event']"
+```
+Consulta dos registros
+```
+docker compose -f docker-compose.pytest.yml -p tcc-ehr-pytest run --rm app python -c "from backend.services.blockchain_service import access_audit; evento=access_audit.events.AccessRegistered; logs=evento.get_logs(from_block=0,to_block='latest'); print('Total:',len(logs)); [print('Bloco:',log['blockNumber'],'Transação:',log['transactionHash'].hex(),'Dados:',dict(log['args'])) for log in logs]"
+```
+
+
 
 docker compose run --rm app python -c "from backend.services.wallet_service import obter_chave_privada, consultar_carteira; from eth_account import Account; from web3 import Web3; endereco=consultar_carteira('0xd9ab53Fce1E276b8a7F60E5FC044e4909507Acf9')['account_address']; chave=obter_chave_privada(endereco); print('Carteira recuperada corretamente:', Web3.to_checksum_address(Account.from_key(chave).address) == endereco)"
 

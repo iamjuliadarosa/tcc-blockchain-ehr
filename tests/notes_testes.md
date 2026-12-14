@@ -1,3 +1,6 @@
+docker compose -f docker-compose.pytest.yml -p tcc-ehr-pytest run --rm app python -m scripts.deploy
+
+
 
 Execução com Relatório
 ```

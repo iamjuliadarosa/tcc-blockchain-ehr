@@ -1,3 +1,51 @@
+Constroi container.
+```
+docker compose -p tcc-ehr-prenatal -f docker-compose.demo.yml up -d --build
+```
+Verifica container.
+```
+docker compose -p tcc-ehr-prenatal -f docker-compose.demo.yml ps
+```
+
+```
+docker compose -p tcc-ehr-prenatal -f docker-compose.demo.yml logs -f app
+```
+
+```
+docker compose -p tcc-ehr-prenatal -f docker-compose.demo.yml build
+```
+Inicia blockchain:
+```
+docker compose -p tcc-ehr-prenatal -f docker-compose.demo.yml up -d ganache
+```
+Executa deploy:
+```
+docker compose -p tcc-ehr-prenatal -f docker-compose.demo.yml run --rm app python -m scripts.deploy
+```
+
+```
+docker compose -p tcc-ehr-prenatal -f docker-compose.demo.yml up -d app
+```
+
+Se não existir os usuarios.
+```
+docker compose -p tcc-ehr-prenatal -f docker-compose.demo.yml exec -it app python -m scripts.cenario_prenatal.criar_perfis_prenatal
+```
+
+Encerrar o ambiente preservando os dados
+```
+docker compose -p tcc-ehr-prenatal -f docker-compose.demo.yml down
+```
+Executar novamente um ambiente já configurado
+```
+docker compose -p tcc-ehr-prenatal -f docker-compose.demo.yml up -d
+```
+
+Consulta dos registros de auditoria:
+```
+docker compose -p tcc-ehr-prenatal -f docker-compose.demo.yml run --rm app python -c "from backend.services.blockchain_service import access_audit; evento=access_audit.events.AccessRegistered; logs=evento.get_logs(from_block=0,to_block='latest'); print('Total:',len(logs)); [print('Bloco:',log['blockNumber'],'\n Transação:',log['transactionHash'].hex(),'\n Dados:',dict(log['args'])) for log in logs]"
+```
+
 CENÁRIO FICTÍCIO DE PRÉ-NATAL — TCC
 
 PERFIS:
